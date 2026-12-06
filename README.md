@@ -1,57 +1,52 @@
-# All In One Compiler Project
+# All In One Compiler
 
-### Click <a href="https://all-in-one-compiler.onrender.com/" target="_blank">here</a> to view project online.
+A set of compiler design tools that run in your browser. I started it as my bachelor's project, where each tool ran on a server with Python scripts and Flex and Yacc programs. Now everything runs in TypeScript on the page, so nothing is sent to a server.
 
-# Project definition
-**Make a compiler for language described as follows:-**
-**Following is a valid sentence in a string, char and int operation based compiler. Generate its appropriate
-language description and compiler**
+Live: https://compiler.shyammakwana.com
 
-Valid sentences in language :
-*	string s;
-*	string str = “Shyam”;
-*	string str = pqr + xyz;
-*	string str = “Shyam” + “Makwana”;
-*	char c;
-*	char c = ‘S’;
-*	int pos = pqr ? xyz;
+## Features
 
-# Grammar for Compiler
+* **First and Follow**: FIRST and FOLLOW sets for any context free grammar, with every pass shown.
+* **Left recursion**: removes direct and indirect left recursion and shows each substitution.
+* **Left factoring**: pulls out common prefixes until every alternative starts differently.
+* **LL(1) parser**: builds the predictive parse table, highlights conflicts and traces a parse of your input move by move.
+* **Tokenizer**: splits C code into lexemes with line and column for each token.
+* **Mini compiler**: a small language I designed for strings, chars and ints. It shows tokens, a parse tree, a symbol table, three address code, and errors with line and column.
+* **ASCII**: the full ASCII table in decimal, hex, octal and binary, plus a text converter.
+
+Every tool has examples, a copy button and a shareable link that keeps your input.
+
+### Grammar format
+
+One rule per line, like `E -> E + T | T`. Put spaces between symbols. Write ε as `ε`, `eps` or `^`. A grammar written without spaces, like `E->TB`, is read one character per symbol.
+
+### Mini compiler language
+
 ```
-START ->  EXPR SEMICOLON NEWLINE
-
-EXPR  ->  'string' VARNAME STR 
-       |  'char' VARNAME CHAR
-       |  'int' VARNAME INT
-
-STR   ->  ASSGN STR1 
-       |  ε  
-STR1  ->  VARNAME SOP VARNAME 
-       |  "VALUESTR" STR2     
-STR2  ->  SOP "VALUESTR" 
-       |  ε                                 
-
-CHAR  ->  ASSGN CHAR1                                	      
-CHAR1 ->  'VALUECHAR'                                    
-
-INT   ->  ASSGN INT1                                  	    	   
-INT1  ->  VARNAME IOP VARNAME                     
-
-ASSGN ->  '='
-SOP   ->  '+' 
-       | '-' 
-       | '<->'
-IOP   ->  '?'
- 
+string s;
+string str = "Shyam";
+string str = pqr + xyz;
+string str = "Shyam" + "Makwana";
+char c;
+char c = 'S';
+int pos = pqr ? xyz;
 ```
 
-# Technologies used
-HTML, Js, Ajax, bootstrap, jquery, NodeJS, Express 
-	
-###  To Run locally 
-* clone the repo
-* run  ```npm install```  
-* run ``` npm start```
+## Run it
 
-![alt text](https://res.cloudinary.com/wdwfsdp/image/upload/v1619538353/Bqwe_bmayyw.gif)
+You need Node 24.
 
+```
+npm install
+npm run dev      # http://localhost:5186
+npm test
+npm run build
+```
+
+## Deploy
+
+It is a static site on Cloudflare Workers.
+
+```
+npm run deploy
+```
